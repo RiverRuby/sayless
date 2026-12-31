@@ -1,0 +1,35 @@
+# Private handoff archive, transfer notes, and personal checkpoints (never commit or push)
+Silent-Dictation/
+CLOUDY-TRANSFER-README.md
+reserved_hashes.json
+
+# Local runtime, trial artifacts, datasets, and training runs
+Trial-Working/
+.venv/
+runs/
+sheets/
+takes/
+
+# Model weights, media, and archives
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.task
+*.npz
+*.zip
+*.mp4
+*.mov
+*.wav
+*.m4a
+
+# Python and build artifacts
+__pycache__/
+*.pyc
+build/
+*.app/
+*.egg-info/
+.pytest_cache/
+.DS_Store

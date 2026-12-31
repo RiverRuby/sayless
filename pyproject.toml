@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sayless"
+version = "0.1.0"
+description = "Local macOS silent speech dictation engine, M4 Max training loop, and menu-bar HUD."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+sayless = "sayless.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
