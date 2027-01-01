@@ -1,0 +1,18 @@
+{
+ "screen": "FinalStopped",
+ "picture": "screens/46-stopped@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"kind": "text", "text": "Train on more data", "box": [52, 46, 225.3, 28], "font": "Archivo 800 26px/32px tracking -0.78px", "color": "#4a0620"},
+  {"kind": "text", "text": "Training stopped", "box": [52, 253.3, 364.5, 46], "font": "Archivo 800 42px/45.36px tracking -0.84px width 108%", "color": "#17060c"},
+  {"kind": "text", "text": "It finished round 2 of 3, and that’s saved. The one you use now hasn’t changed.", "box": [52, 322.7, 420.8, 48], "font": "system 400 18px/27px", "color": "#59303f"},
+  {"box": [52, 552, 144.9, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Carry on", "box": [74, 566, 71.3, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"kind": "text", "text": "↩", "box": [155.3, 566, 19.6, 20], "font": "system 600 17px/normal", "color": "#ffb3cb"},
+  {"kind": "text", "text": "Start over", "box": [216.9, 566, 80.8, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"kind": "text", "text": "Not now", "box": [333.6, 566, 68.3, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"box": [540, 0, 420, 640], "kind": "box", "fill": "#1f0a13"},
+  {"box": [645, 215, 210, 210], "kind": "icon", "label": "The whole logo is hot pink", "fill": "#ff2e6e"}
+ ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training stopped</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #4a0620;outline-offset:3px}
+.read:focus-visible{outline:none}
+</style>
+</helmet>
+<div class="read" ref="{{rootRef}}" tabindex="0" onKeyDown="{{enter}}" style="outline: none; width: 960px; height: 640px; box-sizing: border-box; overflow: hidden; background: #ffffff; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: 540px 420px"><div style="box-sizing: border-box; padding: 44px 44px 40px 52px; display: flex; flex-direction: column; justify-content: space-between"><div style="font-family: Archivo, Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 26px; line-height: 32px; color: #4a0620">Train on more data</div><div style="display: flex; flex-direction: column; gap: 20px"><h1 style="margin: 0; font-family: Archivo, Arial, sans-serif; font-size: 42px; line-height: 1.08; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; text-wrap: balance">Training stopped</h1><p style="margin: 0; font-size: 18px; line-height: 27px; color: #59303f; text-wrap: pretty">It finished round 2 of 3, and that’s saved. The one you use now hasn’t changed.</p></div><div style="display: flex; align-items: center; gap: 4px"><a class="pri" href="FinalTraining.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; background: #4a0620; color: #ffffff">Carry on<span aria-hidden="true" style="color: #ffb3cb">↩</span></a><a href="FinalTraining.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: transparent; color: #4a0620">Start over</a><a href="FinalDone.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: transparent; color: #4a0620">Not now</a></div></div><div style="background: #1f0a13; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="The whole logo is hot pink" width="210" height="210" viewBox="0 0 540 539" fill="#ff2e6e"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z" opacity="1"></path><path d="M0 412H540V539H0Z" opacity="0.22"></path><path d="M0 412H540V539H0Z"></path></svg></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":640}}'>
+class Component extends DCLogic {
+  /* return presses the main button, wherever the keyboard is on this screen */
+  constructor(props) { super(props); this.rootRef = (el) => { this.root = el; };  }
+  enter(e) { if (e.key !== 'Enter' || e.target !== this.root) return; const b = this.root.querySelector('.pri'); if (b) { e.preventDefault(); b.click(); } }
+  renderVals() { return { rootRef: this.rootRef, enter: (e) => this.enter(e) }; }
+}
+</script>
+</body>
+</html>

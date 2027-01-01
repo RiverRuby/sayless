@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sayless, the whole app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+:where(.app) button,:where(.app) input{font:inherit}
+:where(.app) button{cursor:pointer}
+.app button:focus-visible,.app a:focus-visible{outline:3px solid #4a0620;outline-offset:2px}
+.app .hud button:focus-visible{outline-color:#ffb3cb}
+.app input{outline:none}
+.caret{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.hud{transition:width .16s ease-out,height .16s ease-out}
+.part{transition:background-color .3s ease-out,color .3s ease-out}
+.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.act{width:100%;height:32px;border:0;margin:0;padding:0;background:transparent;color:#ffffff;display:flex;align-items:center;justify-content:space-between;font-size:15px;line-height:22px;font-weight:500;white-space:nowrap}
+.bact{height:40px;border:0;margin:0;padding:0;background:transparent;color:#ffffff;display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:500;white-space:nowrap}
+.ky{color:#ffb3cb;font-weight:600}
+.tw{color:#cba8b5;font-weight:500}
+.field{height:44px;box-sizing:border-box;padding:0 10px;border:2px solid #ffb3cb;border-radius:12px;background:#3b1d29;display:flex;align-items:center;gap:8px}
+.field input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:0;padding:0;background:transparent;color:#ffffff;caret-color:#ffb3cb;font-size:16px;font-weight:500}
+.field input::placeholder{color:#cba8b5}
+.ic{flex:none;width:40px;height:40px;border:0;border-radius:12px;padding:0;background:transparent;color:#ffd9e5;display:flex;align-items:center;justify-content:center}
+.ic:hover{background:#3b1d29}
+.panel{width:364px;box-sizing:border-box;border-radius:14px;background:#f7dde5;box-shadow:0 22px 50px rgba(31,10,19,.3),0 0 0 1px rgba(74,6,32,.08);overflow:hidden}
+.mcard{border-radius:12px;background:#ffffff;box-shadow:0 0 0 1px rgba(74,6,32,.08);overflow:hidden}
+.opt{min-height:46px;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;line-height:20px;white-space:nowrap}
+.line{border-top:1px solid #f0dbe2}
+.seg{width:200px;height:32px;box-sizing:border-box;border-radius:9px;padding:3px;background:#f7dde5;display:grid}
+.seg button{border:0;border-radius:7px;padding:0;background:transparent;color:#17060c;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#4a0620;color:#ffffff}
+.tabs{height:40px;box-sizing:border-box;border-radius:9px;padding:3px;background:#ffffff;display:grid;grid-template-columns:1fr 1fr}
+.tabs button{border:0;border-radius:7px;padding:0;background:transparent;color:#17060c;font-size:15px;font-weight:600}
+.tabs button[aria-pressed="true"]{background:#4a0620;color:#ffffff}
+.pickkey{width:200px;height:32px;box-sizing:border-box;border:0;border-radius:9px;padding:0 10px 0 12px;background:#f7dde5;color:#17060c;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.rowb{width:100%;height:42px;box-sizing:border-box;border:0;padding:0 16px 0 14px;background:transparent;color:#17060c;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
+@media (prefers-reduced-motion: reduce){.caret{animation:none}.hud,.part{transition:none}}
+</style>
+</helmet>
+<div class="app" ref="{{rootRef}}" tabindex="0" onPointerMove="{{moved}}" onKeyDown="{{rootDown}}" onKeyUp="{{rootUp}}" style="outline: none; width: 1280px; height: 832px; position: relative; overflow: hidden; background: #ffe3ec; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif; user-select: none">
+<div style="height: 32px; background: #fff5f8; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 14px; font-weight: 500">
+<div style="display: flex; gap: 18px"><div style="font-weight: 700">Notes</div><div>File</div><div>Edit</div><div>View</div></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<button onClick="{{toggleMenu}}" aria-label="{{barLabel}}" aria-expanded="{{menuOpen}}" style="width: 38px; height: 26px; border: 0; border-radius: 6px; padding: 0; background: {{barBg}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="{{barFill}}"><path d="M17 1V4.4L10.17 6.5L17 8.6V12L1 8.3V4.7Z" opacity="{{barTopO}}"></path><path d="M1 14H17V17H1Z" opacity="{{barLineO}}"></path><path d="{{barJob}}"></path></svg></button>
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9.5C8 4.8 16 4.8 21 9.5M6.5 13.5C9.6 10.7 14.4 10.7 17.5 13.5"></path><circle cx="12" cy="18" r="1.2" fill="currentColor"></circle></svg>
+<div>Wed 3:30 PM</div></div>
+</div>
+<div style="position: absolute; left: 224px; top: 72px; width: 832px; height: {{winH}}; border-radius: 14px; background: #ffffff; box-shadow: 0 24px 60px rgba(74,6,32,.16); overflow: hidden">
+<div style="height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #efe6ea"><div style="width: 12px; height: 12px; border-radius: 50%; background: #e4d8dd"></div><div style="width: 12px; height: 12px; border-radius: 50%; background: #e4d8dd"></div><div style="width: 12px; height: 12px; border-radius: 50%; background: #e4d8dd"></div></div>
+<div style="padding: 32px 116px; display: flex; flex-direction: column; gap: 12px; font-size: 19px; line-height: 28px">
+<div style="font-size: 26px; line-height: 34px; font-weight: 600">Before I post</div>
+<div>Record the demo</div>
+<div>Fix the camera permission crash</div>
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="0"><div>{{line.text}}</div></sc-for>
+<div style="height: 28px; display: flex; align-items: center"><div class="caret" style="width: 2px; height: 24px; background: #4a0620"></div></div>
+</div>
+</div>
+
+<sc-if value="{{showHud}}" hint-placeholder-val="{{ false }}">
+<div class="hud" style="position: absolute; left: {{hudL}}; right: {{hudR}}; top: {{hudT}}; bottom: {{hudB}}; width: {{hudW}}; height: {{hudH}}; border-radius: 20px; background: #1f0a13; color: #ffffff; box-shadow: 0 18px 44px rgba(74,6,32,.38), inset 0 0 0 1px rgba(255,255,255,.1); overflow: hidden">
+<sc-if value="{{isTile}}" hint-placeholder-val="{{ false }}"><div style="height: 56px; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="{{hudLabel}}" width="18" height="18" viewBox="0 0 540 539" fill="#ffb3cb"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z" opacity="{{topO}}"></path><path d="M0 412H540V539H0Z" opacity="0.3"></path><path d="{{lineD}}"></path></svg></div></sc-if>
+<sc-if value="{{isToast}}" hint-placeholder-val="{{ false }}"><div style="height: 56px; display: flex; flex-direction: {{dir}}; align-items: center; justify-content: center; gap: 12px; font-size: 16px; font-weight: 600; white-space: nowrap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 540 539" fill="{{toastFill}}"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" opacity="{{toastO}}"></path></svg><span>{{toast}}</span></div></sc-if>
+
+<sc-if value="{{sideCard}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: {{inL}}; right: {{inR}}; top: 0; width: 288px">
+<div style="height: 56px; box-sizing: border-box; padding: {{topPad}}; display: flex; flex-direction: {{dir}}; align-items: center; justify-content: space-between">
+<svg role="img" aria-label="{{hudLabel}}" width="18" height="18" viewBox="0 0 540 539" fill="#ffb3cb" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z" opacity="{{topO}}"></path><path d="M0 412H540V539H0Z" opacity="0.3"></path><path d="{{lineD}}"></path></svg>
+<sc-if value="{{isRec}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 10px; font-size: 14px; line-height: 20px; color: #b5909e; font-variant-numeric: tabular-nums">{{clock}}</div></sc-if>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><button class="ic" onClick="{{copy}}" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></sc-if>
+</div>
+<div class="scr" style="margin-top: 2px; padding: 0 22px; height: {{boxH}}; overflow-x: hidden; overflow-y: {{textScroll}}; display: flex; align-items: {{textAlign}}; -webkit-mask-image: {{fade}}; mask-image: {{fade}}">
+<div ref="{{textRef}}" style="width: 244px; font-family: Archivo, Arial, sans-serif; font-size: 19px; line-height: 26px; font-weight: 500; text-wrap: pretty; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{paras}}" as="para" hint-placeholder-count="0"><div><sc-for list="{{para.parts}}" as="part" hint-placeholder-count="0"><span class="part" data-k="{{part.k}}" style="color: {{part.c}}; background-color: {{part.b}}; border-radius: 5px; padding: {{part.p}}">{{part.text}}</span></sc-for></div></sc-for></div>
+</div>
+<div style="height: 20px"></div>
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #3b1d29; padding: 8px 22px 10px"><button class="act" onClick="{{insert}}">Insert<span class="ky">↩</span></button><button class="act" onClick="{{edit}}">Edit<span class="ky">R {{sym}} <span class="tw">×2</span></span></button></div></sc-if>
+<sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #3b1d29; padding: 8px 22px 10px"><div class="field" style="margin: 4px -10px 6px"><input ref="{{inputRef}}" type="text" aria-label="What to change" placeholder="What should change?" value="{{typed}}" onChange="{{onTyped}}" onKeyDown="{{onTypedKey}}"><span class="ky">↩</span></div><button class="act" onClick="{{back}}">Back<span class="ky">esc</span></button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{wideCard}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 640px">
+<div style="padding: 18px 22px; display: flex; align-items: flex-start; gap: 16px">
+<svg role="img" aria-label="{{hudLabel}}" width="18" height="18" viewBox="0 0 540 539" fill="#ffb3cb" style="flex: none; margin-top: 4px"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z" opacity="{{topO}}"></path><path d="M0 412H540V539H0Z" opacity="0.3"></path><path d="{{lineD}}"></path></svg>
+<div class="scr" style="flex: 1; min-width: 0; height: {{boxH}}; overflow-x: hidden; overflow-y: {{textScroll}}; display: flex; align-items: {{textAlign}}; -webkit-mask-image: {{fade}}; mask-image: {{fade}}"><div ref="{{textRef}}" style="width: 100%; font-family: Archivo, Arial, sans-serif; font-size: 20px; line-height: 27px; font-weight: 500; text-wrap: pretty"><sc-for list="{{paras}}" as="para" hint-placeholder-count="0"><span><sc-for list="{{para.parts}}" as="part" hint-placeholder-count="0"><span class="part" data-k="{{part.k}}" style="color: {{part.c}}; background-color: {{part.b}}; border-radius: 5px; padding: {{part.p}}">{{part.text}}</span></sc-for>{{para.sp}}</span></sc-for></div></div>
+<sc-if value="{{isRec}}" hint-placeholder-val="{{ false }}"><div style="flex: none; font-size: 14px; line-height: 27px; color: #b5909e; font-variant-numeric: tabular-nums">{{clock}}</div></sc-if>
+</div>
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}"><div style="height: 52px; padding: 0 12px 0 56px; border-top: 1px solid #3b1d29; display: flex; align-items: center; gap: 28px"><button class="bact" onClick="{{insert}}">Insert<span class="ky">↩</span></button><button class="bact" onClick="{{edit}}">Edit<span class="ky">R {{sym}} <span class="tw">×2</span></span></button><button class="ic" onClick="{{copy}}" aria-label="Copy" style="margin-left: auto"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div></sc-if>
+<sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}"><div style="height: 64px; padding: 0 22px 0 46px; border-top: 1px solid #3b1d29; display: flex; align-items: center; gap: 20px"><div class="field" style="flex: 1; min-width: 0"><input ref="{{inputRef}}" type="text" aria-label="What to change" placeholder="What should change?" value="{{typed}}" onChange="{{onTyped}}" onKeyDown="{{onTypedKey}}"><span class="ky">↩</span></div><button class="bact" onClick="{{back}}">Back<span class="ky">esc</span></button></div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{closeMenu}}" aria-label="Close the menu" tabindex="-1" style="position: absolute; left: 0; right: 0; top: 32px; bottom: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: default"></button>
+<div class="panel" style="position: absolute; right: 24px; top: 38px">
+<div style="height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="{{barFill}}"><path d="M17 1V4.4L10.17 6.5L17 8.6V12L1 8.3V4.7Z" opacity="{{headTop}}"></path><path d="M1 14H17V17H1Z" opacity="{{headLine}}"></path><path d="{{headFill}}"></path></svg>{{headText}}<sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}"><div style="margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 400; color: #59303f">hold <span style="height: 24px; padding: 0 8px; border-radius: 6px; background: #ffffff; color: #17060c; line-height: 24px; font-weight: 600">R {{sym}}</span></div></sc-if><sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}"><button style="margin-left: auto; height: 32px; border: 0; border-radius: 8px; padding: 0 14px; background: #d1004e; color: #ffffff; font-size: 14px; font-weight: 600">Turn it on</button></sc-if><sc-if value="{{isTrained}}" hint-placeholder-val="{{ false }}"><a href="FinalBetter.dc.html" style="margin-left: auto; height: 32px; border-radius: 8px; padding: 0 14px; background: #4a0620; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center">See how it did</a></sc-if></div>
+<div style="padding: 0 12px 12px">
+<div class="tabs"><button onClick="{{tabDrafts}}" aria-pressed="{{onDrafts}}">Drafts</button><button onClick="{{tabSettings}}" aria-pressed="{{onSettings}}">Settings</button></div>
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ false }}">
+<div style="height: 44px; display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600"><button onClick="{{tabDrafts}}" aria-label="Back to recent drafts" style="width: 32px; height: 32px; border: 0; border-radius: 8px; padding: 0; background: transparent; color: #17060c; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L6 9L11 14"></path></svg></button>All drafts</div>
+<label style="height: 36px; border-radius: 9px; background: #ffffff; padding: 0 11px; display: flex; align-items: center; gap: 8px; color: #6d4a57"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 13A5 5 0 1 0 8 3A5 5 0 0 0 8 13ZM12 12L15.5 15.5"></path></svg><input aria-label="Search drafts" placeholder="Search" value="{{find}}" onChange="{{onFind}}" style="flex: 1; min-width: 0; border: 0; padding: 0; background: transparent; color: #17060c; font-size: 15px"></label>
+</sc-if>
+<sc-if value="{{onDrafts}}" hint-placeholder-val="{{ true }}">
+<div class="scr" style="padding-top: 12px; max-height: {{listMax}}; overflow-y: auto; margin: 0 -1px; padding-left: 1px; padding-right: 1px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{drafts}}" as="d" hint-placeholder-count="3"><div class="mcard" style="flex: none; padding: 10px 12px 10px 14px; display: flex; align-items: center; gap: 12px"><div style="flex: 1; min-width: 0; font-size: 15px; line-height: 21px; font-weight: 500; text-wrap: pretty">{{d.text}}<div style="padding-top: 2px; font-size: 13px; line-height: 18px; font-weight: 400; color: #6d4a57">{{d.when}}</div></div><button onClick="{{d.copy}}" aria-label="{{d.label}}" style="flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; padding: 0; background: {{d.bg}}; color: {{d.fg}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="{{d.sw}}" stroke-linecap="round" stroke-linejoin="round"><path d="{{d.icon}}"></path></svg></button></div></sc-for>
+<sc-if value="{{noDrafts}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 0; text-align: center; font-size: 15px; line-height: 21px; color: #59303f">{{emptyText}}</div></sc-if>
+<sc-if value="{{isRecent}}" hint-placeholder-val="{{ true }}"><button class="rowb" onClick="{{openAll}}" style="margin-bottom: -4px">All drafts<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L12 9L7 14"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 4px 0; display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 20px; color: #59303f"><span>{{count}}</span><button onClick="{{clearAll}}" style="border: 0; padding: 0; background: transparent; color: #59303f; font-size: 14px">Clear all</button></div></sc-if>
+</sc-if>
+<sc-if value="{{onSettings}}" hint-placeholder-val="{{ false }}">
+<div style="padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+<div class="mcard">
+<div class="opt">Show it on the<div class="seg" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><sc-for list="{{places}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></div>
+<div class="opt line">When I let go<div class="seg" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><sc-for list="{{afters}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></div>
+<div class="opt line">Model<div class="seg" style="grid-template-columns: 2fr 3fr"><sc-for list="{{models}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></div>
+<div class="opt line">Hold to talk<button class="pickkey" onClick="{{nextKey}}">{{keyLong}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7L9 11.5L13.5 7"></path></svg></button></div>
+</div>
+<div class="mcard"><a href="FinalTrain.dc.html" style="padding: 11px 16px 11px 14px; color: #4a0620; text-decoration: none; display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Train on more data</span><span style="font-size: 13px; line-height: 18px">{{trainSub}}</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12L13 5M7.5 5H13V10.5"></path></svg></a><sc-if value="{{canGoBack}}" hint-placeholder-val="{{ false }}"><div class="opt line">Trained today<button class="pickkey">Go back to the old one</button></div></sc-if></div>
+<div class="mcard">
+<div class="opt">Camera<button class="pickkey">Built-in camera<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7L9 11.5L13.5 7"></path></svg></button></div>
+<div class="opt line">Open at login<div class="seg" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><sc-for list="{{logins}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></div>
+<div class="opt line">Permissions<button class="pickkey">All allowed<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L12 9L7 14"></path></svg></button></div>
+<div class="opt line">Data folder<button class="pickkey">Show in Finder<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12L13 5M7.5 5H13V10.5"></path></svg></button></div>
+</div>
+<div class="mcard"><button class="rowb" onClick="{{closeMenu}}" style="color: #d1004e">Quit</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showAids}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 48px; right: 48px; bottom: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px">
+<div style="width: 440px; padding-bottom: 12px; font-size: 19px; line-height: 26px; font-weight: 500; color: #4a0620; text-wrap: balance">{{hint}}</div>
+<div style="display: flex; gap: 12px">
+<sc-if value="{{showRet}}" hint-placeholder-val="{{ false }}"><button onClick="{{ret}}" aria-label="Return" style="width: 118px; height: 76px; border: 0; border-radius: 14px; background: #4a0620; color: #ffb3cb; box-shadow: 0 5px 0 #240210, 0 14px 26px rgba(74,6,32,.14); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 14px 12px; font-size: 17px; font-weight: 500"><span>return</span><span style="font-size: 20px; line-height: 24px">↩</span></button></sc-if>
+<sc-if value="{{showKey}}" hint-placeholder-val="{{ true }}"><button class="key" aria-label="{{keyLong}}" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" onKeyDown="{{keyOne}}" onKeyUp="{{keyUp}}" style="width: 208px; height: 76px; border: 0; border-radius: 14px; background: {{rBg}}; color: {{rFg}}; box-shadow: {{rSh}}; transform: {{rMv}}; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px 12px; font-size: 17px; font-weight: 500; touch-action: none"><span>{{keyName}}</span><span style="font-size: 22px; line-height: 24px">{{sym}}</span></button></sc-if></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":null,"default":""},"$preview":{"width":1280,"height":832}}'>
+const WORD = 290, PAUSE = 750, PREVIEW = 650, HOLD = 170, TWICE = 420;
+const KEYS = { shift: { name: 'right shift', sym: '⇧', code: 'ShiftRight' }, option: { name: 'right option', sym: '⌥', code: 'AltRight' }, command: { name: 'right command', sym: '⌘', code: 'MetaRight' } };
+const SCRIPT = [
+  ['Can we move the sync to Thursday?', 'can we move the sink to thursday'],
+  ['I want to finish the eval first.', 'i want to finish the evil first'],
+  ['Then we can post the numbers together.', 'then we can post the numbers to gather'],
+  ['The demo works offline now.', 'the demo works off line now'],
+  ['I will record a clean take tonight.', 'i will record a clean tape tonight'],
+  ['Nobody in the office will hear a thing.', 'nobody in the office will here a thing']
+];
+const OLD = [['Can we move the sync to Thursday? I want to finish the eval first.', '2 min ago'], ['The demo works offline now, so I will record a clean take tonight.', '9 min ago'], ['Write a test for clips where the camera loses my face.', '14 min ago'], ['Then we can post the numbers together.', '11:52 AM'], ['Nobody in the office will hear a thing.', '11:20 AM'], ['Rerun the adapter on the clips it has never seen.', '10:04 AM']];
+const DAYS = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ');
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    /* start draws one fixed moment, such as "left:review" or "menu:settings" */
+    const [a, b] = String(props.start || '').split(':'), menu = a === 'menu' ? ({ camera: 'drafts', training: 'settings', trained: 'drafts', back: 'settings' }[b] || b) : null;
+    this.job = a === 'menu' && ['training', 'trained', 'back'].includes(b) ? b : '';
+    this.off = b === 'camera'; this.lost = b === 'lost';
+    this.fixed = !!props.start;
+    const said = SCRIPT.slice(0, 2).map((x) => x[0]);
+    this.state = { place: this.fixed && !menu ? a : 'right', phase: this.fixed && !menu ? (b === 'lost' ? 'toast' : b) : 'idle', menu, after: 'Let me check', model: 'Faster', login: 'On', key: 'shift', held: false, t: this.fixed ? 4700 : 0, dt: 0, next: 0, segs: b === 'review' || b === 'edit' ? said : [], lines: [], drafts: OLD.map(([text, when], id) => ({ id, text, when })), diff: null, typed: b === 'edit' ? 'make it Friday' : '', unsure: false, copied: null, find: '', toast: b === 'lost' ? 'Can’t see your face' : '', bad: false, textH: 26 };
+    this.timers = []; this.before = []; this.lastTap = 0; this.uid = 100;
+    this.inputRef = (el) => { if (el) this.input = el; };
+    this.textRef = (el) => { if (el) this.textEl = el; };
+    this.rootRef = (el) => { this.root = el; };
+  }
+  componentDidMount() { this.measure(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure()); }
+  componentDidUpdate() {
+    this.measure();
+    if (this.state.diff && this.state.diff !== this.shown && this.textEl && this.textEl.isConnected) {
+      const hit = this.textEl.querySelector('[data-k="add"]');
+      if (hit) { this.shown = this.state.diff; const box = this.textEl.parentElement; box.scrollTop += hit.getBoundingClientRect().top - box.getBoundingClientRect().top - 60; }
+    }
+  }
+  measure() { if (this.textEl && this.textEl.isConnected) { const h = this.textEl.offsetHeight; if (h && h !== this.state.textH) this.setState({ textH: h }); } }
+  componentWillUnmount() { this.clear(); cancelAnimationFrame(this.raf); }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+  refocus() { setTimeout(() => { if (this.root) this.root.focus({ preventScroll: true }); }, 0); }
+  still() { return this.fixed || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  read(ms, from) {
+    const locked = []; let left = ms, i = from;
+    for (;;) {
+      const [fin, raw] = SCRIPT[i % SCRIPT.length], n = fin.split(' ').length, dur = n * WORD;
+      if (left < dur + PAUSE) {
+        const talking = left < dur, seen = Math.floor(Math.min(left, dur) / PREVIEW) * PREVIEW;
+        const preview = talking ? raw.split(' ').slice(0, Math.floor(seen / WORD)).join(' ') : raw;
+        return { locked, preview, talking, writing: talking ? 0 : Math.max(0, (left - dur - 350) / (PAUSE - 350)), full: fin, said: Math.min(1, left / dur), next: i + 1 };
+      }
+      locked.push(fin); left -= dur + PAUSE; i += 1;
+    }
+  }
+  /* a few plain edits, enough to try the typed change. The real app needs a small model for this */
+  change(segs, ask) {
+    const q = ask.trim().replace(/[.!]$/, ''), up = (s) => s.charAt(0).toUpperCase() + s.slice(1), esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const swap = (from, to) => {
+      const re = new RegExp(esc(from), 'i'), at = segs.findIndex((s) => re.test(s));
+      if (at < 0) return null;
+      const j = segs[at].search(re), out = segs.map((s, i) => (i === at ? s.slice(0, j) + to + s.slice(j + from.length) : s));
+      return { segs: out, diff: out.map((s, i) => (i !== at ? [{ text: s, k: 'same' }] : [{ text: s.slice(0, j), k: 'same' }, { text: to, k: 'add' }, { text: s.slice(j + to.length), k: 'same' }].filter((x) => x.text))) };
+    };
+    const day = DAYS.find((d) => new RegExp(d, 'i').test(q)), was = DAYS.find((d) => segs.some((s) => s.includes(d)));
+    let m = q.match(/^(?:change|replace|swap)?\s*(.+?)\s+(?:to|with|for)\s+(.+)$/i);
+    if (m) { const r = swap(m[1].replace(/^the /i, ''), DAYS.find((d) => d.toLowerCase() === m[2].toLowerCase()) || m[2]); if (r) return r; }
+    if (day && was && day !== was) return swap(was, day);
+    m = q.match(/^(?:add|end with|say)\s+(.+)$/i);
+    if (m) { const t = up(m[1]) + (/[.!?]$/.test(m[1]) ? '' : '.'), out = segs.concat([t]); return { segs: out, diff: out.map((s, i) => [{ text: s, k: i === out.length - 1 ? 'add' : 'same' }]) }; }
+    m = q.match(/^start with\s+(.+)$/i);
+    if (m) { const t = up(m[1]) + '.', out = [t].concat(segs); return { segs: out, diff: out.map((s, i) => [{ text: s, k: i ? 'same' : 'add' }]) }; }
+    return null;
+  }
+  loop() {
+    cancelAnimationFrame(this.raf);
+    const step = () => { if (this.state.phase !== 'rec') return; this.setState({ t: performance.now() - this.t0 }); this.raf = requestAnimationFrame(step); };
+    this.raf = requestAnimationFrame(step);
+  }
+  press() {
+    const p = this.state.phase;
+    if (this.state.held || p === 'edit') return;
+    this.t0 = performance.now();
+    this.setState({ held: true, menu: null });
+    this.holdT = setTimeout(() => {
+      this.clear(); cancelAnimationFrame(this.raf);
+      if (p !== 'review' && p !== 'dec') this.replacing = false;
+      this.before = p === 'review' ? this.state.segs : p === 'dec' ? this.pending : [];
+      this.setState((s) => ({ phase: 'rec', t: HOLD, diff: null, next: p === 'dec' ? this.pendingNext : s.next })); this.loop();
+    }, HOLD);
+  }
+  release() {
+    const s = this.state; if (!s.held) return;
+    clearTimeout(this.holdT); this.setState({ held: false });
+    const ms = performance.now() - this.t0;
+    if (s.phase === 'rec') {
+      cancelAnimationFrame(this.raf);
+      if (ms < 400) { if (this.before.length) this.setState({ phase: 'review' }); else this.say('Didn’t catch that', true); return; }
+      const r = this.read(ms, s.next), t1 = performance.now(), whole = r.said >= 0.5 || !(this.before.length + r.locked.length), segs = this.before.concat(r.locked, whole ? [r.full] : []);
+      this.pending = segs; this.pendingNext = whole ? r.next : r.next - 1;
+      this.setState({ phase: 'dec', t: ms, dt: 0 });
+      const tick = () => { if (this.state.phase !== 'dec') return; this.setState({ dt: Math.min(1, (performance.now() - t1) / 340) }); this.raf = requestAnimationFrame(tick); };
+      this.raf = requestAnimationFrame(tick);
+      this.later(360, () => { this.setState({ phase: 'review', segs, next: this.pendingNext }); if (s.after === 'Just type it') this.insertSegs(segs); });
+      return;
+    }
+    /* a tap. Two in a row open the draft for editing, or what was typed last */
+    const now = performance.now(), twice = now - this.lastTap < TWICE;
+    this.lastTap = twice ? 0 : now;
+    if (!twice || s.phase === 'dec') return;
+    if (s.phase === 'review') this.openEdit();
+    else if (s.lines.length) { this.clear(); this.replacing = true; this.setState({ segs: s.lines[s.lines.length - 1].segs }); this.openEdit(); }
+    else this.say('Nothing to edit yet', true);
+  }
+  openEdit() { this.clear(); this.setState({ phase: 'edit', typed: '', unsure: false, diff: null }); this.later(60, () => { if (this.input && this.input.isConnected) this.input.focus({ preventScroll: true }); }); }
+  applyTyped() {
+    const s = this.state; if (!s.typed.trim()) { this.goBack(); return; }
+    const r = this.change(s.segs, s.typed);
+    if (!r) { this.setState({ unsure: true }); return; }
+    this.clear(); this.setState({ phase: 'review', segs: r.segs, diff: r.diff, unsure: false }); this.refocus();
+    this.later(2600, () => this.setState({ diff: null }));
+  }
+  goBack() { this.clear(); if (this.replacing) this.close(); else { this.setState({ phase: 'review', unsure: false }); this.refocus(); } }
+  say(toast, bad) { this.clear(); this.setState({ phase: 'toast', toast, bad: !!bad, diff: null }); this.later(1500, () => this.setState({ phase: 'idle', segs: [] })); }
+  insertSegs(segs) {
+    const swap = this.replacing, text = segs.join(' '), id = this.uid++; this.replacing = false;
+    this.setState((q) => ({ lines: (swap ? q.lines.slice(0, -1) : q.lines).concat({ text, segs }).slice(-3), drafts: [{ id, text, when: 'Just now' }].concat(swap ? q.drafts.slice(1) : q.drafts) }));
+    this.say(swap ? 'Updated' : 'Inserted'); this.refocus();
+  }
+  insert() { const s = this.state; if (s.phase === 'review') this.insertSegs(s.segs); else if (s.phase === 'edit') this.applyTyped(); }
+  clip(text) { try { navigator.clipboard.writeText(text).catch(() => {}); } catch (x) {} }
+  copy() { this.clip(this.state.segs.join(' ')); this.replacing = false; this.say('Copied'); this.refocus(); }
+  close() { this.clear(); this.replacing = false; this.setState({ phase: 'idle', segs: [], diff: null, unsure: false }); this.refocus(); }
+  renderVals() {
+    const s = this.state, p = s.phase, live = p === 'rec' || p === 'dec', wide = s.place === 'bottom', left = s.place === 'left', CAP = wide ? 216 : 330, K = KEYS[s.key];
+    const r = live ? this.read(s.t, s.next) : null;
+    const look = { same: { c: '#ffffff', b: 'transparent', p: '0' }, add: { c: '#3a0418', b: '#ffb3cb', p: '1px 5px' }, guess: { c: '#b5909e', b: 'transparent', p: '0' } };
+    const part = (text, k) => ({ text, k, ...look[k] });
+    let paras = s.diff && p === 'review' ? s.diff.map((ps) => ({ sp: ' ', parts: ps.map((x) => part(x.text, x.k)) })) : (live ? (this.before || []).concat(r.locked) : s.segs).map((t) => ({ sp: ' ', parts: [part(t, 'same')] }));
+    if (live && r.preview) paras = paras.concat({ sp: '', parts: [part(r.preview, 'guess')] });
+    const open = p === 'review' || p === 'edit', card = (paras.length > 0 && live) || open, LH = wide ? 27 : 26, box = Math.min(CAP, Math.max(LH, s.textH));
+    const wob = this.still() ? 1 : 0.68 + 0.32 * Math.sin(s.t / 95) * Math.sin(s.t / 230 + 1);
+    const topO = p === 'rec' ? (r.talking ? wob : 0.3) : p === 'dec' ? 0.3 : 1, line = p === 'rec' ? r.writing : p === 'dec' ? s.dt : 1, sec = Math.floor(s.t / 1000);
+    const h = !card ? 56 : wide ? 36 + box + (p === 'review' ? 53 : p === 'edit' ? 65 : 0) : 58 + box + 20 + (p === 'review' ? 83 : p === 'edit' ? 105 : 0);
+    const w = p === 'toast' ? Math.round(s.toast.length * 9 + 72) : card ? (wide ? 640 : 288) : 62;
+    const choose = (field, names) => names.map((name) => { const v = field === 'place' ? name.toLowerCase() : name; return { name, on: s[field] === v, pick: () => this.setState({ [field]: v }) }; });
+    const m = s.menu, all = m === 'all', q = s.find.trim().toLowerCase(), list = all ? s.drafts.filter((d) => !q || d.text.toLowerCase().includes(q)) : s.drafts.slice(0, 3);
+    const on = s.held, grab = (e) => { this.byKey = false; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} };
+    const go = (menu) => () => this.setState({ menu, find: '' });
+    return {
+      rootRef: this.rootRef, inputRef: this.inputRef, textRef: this.textRef, showAids: !this.fixed, winH: this.fixed ? '672px' : '520px',
+      lines: s.lines, paras, clock: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`, toast: s.toast, toastO: s.bad ? 0.35 : 1, toastFill: this.lost ? '#ff2e6e' : '#ffb3cb', barFill: this.off || this.lost ? '#d1004e' : '#17060c', headText: this.off ? 'Camera is off' : this.job === 'training' ? 'Training, round 2 of 3' : this.job === 'trained' ? 'Training finished' : 'Ready', isOff: this.off, isOn: !this.off && this.job !== 'trained', isTrained: this.job === 'trained', canGoBack: this.job === 'back', headTop: this.job === 'training' ? 0.35 : 1, headLine: this.job === 'training' ? 0.35 : 1, headFill: this.job === 'training' ? 'M1 14H10V17H1Z' : 'M1 14H1V17H1Z', trainSub: this.job === 'training' ? 'Round 2 of 3, about 5 min left' : 'Read sentences, get fewer mistakes',
+      showHud: p !== 'idle', isTile: live && !card, isToast: p === 'toast', sideCard: card && !wide, wideCard: card && wide, isRec: p === 'rec', isReview: p === 'review', isEdit: p === 'edit', open,
+      hudW: w + 'px', hudH: h + 'px', hudL: wide ? `${640 - w / 2}px` : left ? '24px' : 'auto', hudR: wide || left ? 'auto' : '24px', hudT: wide ? 'auto' : '120px', hudB: wide ? (this.fixed ? '48px' : '168px') : 'auto',
+      inL: left ? '0' : 'auto', inR: left ? 'auto' : '0', dir: left || wide ? 'row' : 'row-reverse', topPad: left ? '0 12px 0 22px' : '0 22px 0 12px',
+      boxH: box + 'px', textScroll: open && s.textH > CAP ? 'auto' : 'hidden', textAlign: live ? 'flex-end' : 'flex-start',
+      fade: s.textH <= CAP ? 'none' : live ? 'linear-gradient(to bottom, transparent, #000 52px)' : 'linear-gradient(to top, transparent, #000 40px)',
+      topO, lineD: `M0 412H${Math.round(540 * line)}V539H0Z`, barLineO: (p === 'rec' && !(r.writing > 0)) || this.job === 'training' ? 0.35 : 1, barTopO: this.job === 'training' ? 0.35 : topO, barJob: this.job === 'training' ? 'M1 14H10V17H1Z' : 'M1 14H1V17H1Z', barBg: m ? 'rgba(74,6,32,.13)' : 'transparent',
+      hudLabel: p === 'rec' ? 'Reading you' : p === 'dec' ? 'Finishing' : p === 'edit' ? 'Editing the draft' : 'Draft ready', barLabel: p === 'rec' ? 'sayless menu, reading you' : 'sayless menu',
+      typed: s.typed, onTyped: (e) => this.setState({ typed: e.target.value, unsure: false }),
+      onTypedKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); this.applyTyped(); } else if (e.key === 'Escape') { e.stopPropagation(); this.goBack(); } },
+      insert: () => this.insert(), edit: () => this.openEdit(), copy: () => this.copy(), back: () => this.goBack(), ret: () => this.insert(),
+      menuOpen: !!m, toggleMenu: () => this.setState({ menu: m ? null : 'drafts', find: '' }), closeMenu: () => { this.setState({ menu: null }); this.refocus(); }, tabDrafts: go('drafts'), tabSettings: go('settings'), openAll: go('all'),
+      onDrafts: m === 'drafts' || all, onSettings: m === 'settings', isAll: all, isRecent: m === 'drafts' && s.drafts.length > 0, listMax: all ? '430px' : 'none', find: s.find, onFind: (e) => this.setState({ find: e.target.value }),
+      drafts: list.map((d) => { const me = s.copied === d.id; return { text: d.text, when: me ? 'Copied' : d.when, label: me ? 'Copied' : 'Copy', bg: me ? '#4a0620' : '#ffe3ec', fg: me ? '#ffffff' : '#17060c', sw: me ? 2.2 : 1.8, icon: me ? 'M4 9.5L7.5 13L14 5.5' : 'M6.5 6.5H15V15H6.5ZM4 11.5H3V3H11.5V4', copy: () => { this.clip(d.text); this.setState({ copied: d.id }); clearTimeout(this.copyT); this.copyT = setTimeout(() => this.setState({ copied: null }), 1400); } }; }),
+      noDrafts: list.length === 0, emptyText: q ? 'No drafts match' : 'No drafts yet', count: `${s.drafts.length} drafts, kept on this Mac`, clearAll: () => this.setState({ drafts: [] }),
+      places: choose('place', ['Left', 'Bottom', 'Right']), afters: choose('after', ['Let me check', 'Just type it']), models: choose('model', ['Faster', 'More accurate']), logins: choose('login', ['On', 'Off']),
+      nextKey: () => { const ks = Object.keys(KEYS); this.setState({ key: ks[(ks.indexOf(s.key) + 1) % ks.length] }); }, sym: K.sym, keyName: K.name, keyLong: K.name.charAt(0).toUpperCase() + K.name.slice(1) + ' ' + K.sym,
+      hint: m ? 'Try moving it to the other side in Settings' : p === 'edit' ? (s.unsure ? 'This demo knows simple changes. Try “make it Friday”.' : 'Try “make it Friday” or “change eval to test”') : p === 'rec' ? (r.talking ? 'Keep going as long as you like' : 'You paused, so that sentence is final') : p === 'review' ? `Return types it. Double-tap ${K.name} to edit.` : s.lines.length ? `Double-tap ${K.name} to edit what you just typed` : `Hold ${K.name}, or click the logo in the menu bar`,
+      showRet: open, showKey: p !== 'edit',
+      rBg: on ? '#4a0620' : '#ffffff', rFg: on ? '#ffb3cb' : '#17060c', rSh: on ? '0 1px 0 #2b0312' : '0 5px 0 #e2a3b8, 0 14px 26px rgba(74,6,32,.14)', rMv: on ? 'translateY(4px)' : 'none',
+      moved: (e) => { if (s.held && !this.byKey && e.buttons === 0) this.release(); },
+      down: (e) => { e.preventDefault(); grab(e); this.press(); }, up: () => { if (!this.byKey) this.release(); },
+      keyOne: (e) => { if (e.key === ' ' && !e.repeat) { e.preventDefault(); this.byKey = true; this.press(); } }, keyUp: (e) => { if (e.key === ' ') { e.preventDefault(); this.release(); } },
+      rootDown: (e) => {
+        if (this.fixed) return;
+        if (e.code === K.code && p !== 'edit' && !(e.target && e.target.tagName === 'INPUT')) { if (!e.repeat) { this.byKey = true; this.press(); } return; }
+        const k = e.key.toLowerCase();
+        if (e.key === 'Enter' && p === 'review' && !m && !(e.target && e.target.tagName === 'BUTTON' && !e.target.classList.contains('key'))) { e.preventDefault(); this.insert(); }
+        else if (e.key === 'Escape') { if (m) this.setState({ menu: null }); else if (p === 'review') this.close(); }
+        else if ((e.metaKey || e.ctrlKey) && k === 'c' && p === 'review') { e.preventDefault(); this.copy(); }
+      },
+      rootUp: (e) => { if (e.code === K.code) this.release(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

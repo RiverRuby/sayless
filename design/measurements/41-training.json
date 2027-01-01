@@ -1,0 +1,26 @@
+{
+ "screen": "FinalTraining",
+ "picture": "screens/41-training@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"kind": "text", "text": "Train on more data", "box": [52, 46, 225.3, 28], "font": "Archivo 800 26px/32px tracking -0.78px", "color": "#4a0620"},
+  {"kind": "text", "text": "Training on this Mac", "box": [52, 161.8, 433.1, 46], "font": "Archivo 800 42px/45.36px tracking -0.84px width 108%", "color": "#17060c"},
+  {"kind": "text", "text": "You can close this and keep using sayless. The menu bar tells you when it’s done.", "box": [52, 231.2, 400.6, 48], "font": "system 400 18px/27px", "color": "#59303f"},
+  {"box": [52, 306.2, 444, 53], "kind": "box", "border": "1px #ecd3dc (top only)"},
+  {"box": [52, 321.2, 24, 24], "kind": "icon", "fill": "#000000"},
+  {"kind": "text", "text": "Checked 145 recordings", "box": [90, 323.2, 195.2, 20], "font": "system 400 17px/24px", "color": "#17060c"},
+  {"box": [52, 359.2, 444, 53], "kind": "box", "border": "1px #ecd3dc (top only)"},
+  {"box": [52, 374.2, 24, 24], "kind": "icon", "fill": "#000000"},
+  {"kind": "text", "text": "Training, round 2 of 3", "box": [90, 376.2, 175.7, 20], "font": "system 600 17px/24px", "color": "#17060c"},
+  {"kind": "text", "text": "about 5 min left", "box": [385.8, 376.2, 110.2, 19], "font": "system 400 15px/22px", "color": "#59303f"},
+  {"box": [52, 412.2, 444, 53], "kind": "box", "border": "1px #ecd3dc (top only)"},
+  {"box": [52, 427.2, 24, 24], "kind": "icon", "fill": "#000000"},
+  {"kind": "text", "text": "Testing on 40 sentences it hasn’t seen", "box": [90, 429.2, 309.2, 20], "font": "system 400 17px/24px", "color": "#6d4a57"},
+  {"box": [52, 552, 228.7, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Carry on while it trains", "box": [74, 566, 184.7, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"kind": "text", "text": "Stop", "box": [300.7, 566, 37.9, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"box": [540, 0, 420, 640], "kind": "box", "fill": "#1f0a13"},
+  {"box": [645, 215, 210, 210], "kind": "icon", "label": "Training, 45 percent done", "fill": "#ffb3cb"}
+ ]
+}

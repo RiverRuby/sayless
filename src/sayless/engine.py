@@ -460,11 +460,19 @@ def crop_frames_to_clip(frames, paths: SaylessPaths | None = None):
     from silentdict.activity import motion_score
     from silentdict.roi import MouthCropper, frames_to_clip
 
-    visible = sum(f.obs is not None for f in frames) / max(1, len(frames))
+    if not frames:
+        raise ValueError("empty clip")
+    tracked_frames = [f for f in frames if getattr(f, "tracked", True)]
+    if not tracked_frames:
+        raise ValueError("face visible in only 0/0 tracked frames")
+    found = sum(1 for f in tracked_frames if f.obs is not None)
+    visible = found / len(tracked_frames)
+    if visible < 0.85:
+        raise ValueError(f"face visible in only {found}/{len(tracked_frames)} tracked frames")
     motion = float(motion_score([f.obs for f in frames]))
     if motion < MIN_MOTION:
         raise ValueError("Too little visible lip movement")
-    clip = frames_to_clip(frames, MouthCropper(), min_face_ratio=0.85)
+    clip = frames_to_clip(frames, MouthCropper(), min_face_ratio=0.0)
     return clip, motion, visible
 
 
@@ -478,6 +486,9 @@ class SaylessEngine:
         paths: SaylessPaths | None = None,
         visual_ckpt: Path | None = None,
         adapter_ckpt: Path | None = None,
+        use_visual: bool = True,
+        expected_base_sha: str | None = None,
+        verify_adapter_base: bool = True,
         context_provider: ContextProvider | None = None,
         held_out_keys: tuple[str, ...] = (),
         load_ranker: bool | None = None,
@@ -502,26 +513,41 @@ class SaylessEngine:
         self.reader = FlareReader(device=enc_dev, search_device=dec_dev, personal=False)
         self.reader.model.eval().requires_grad_(False)
 
-        self.visual_ckpt = Path(visual_ckpt) if visual_ckpt else self.paths.default_visual_ckpt
+        # Preserve compatibility with eval.py's legacy sentinel until eval.py switches to use_visual=False.
+        if visual_ckpt is not None and str(visual_ckpt) == "/__no_visual__":
+            use_visual = False
+
+        self.visual_ckpt: Path | None = None
         self.visual_sha256: str | None = None
-        if self.visual_ckpt and self.visual_ckpt.exists():
-            load_visual_checkpoint(self.reader, self.visual_ckpt, held_out_keys=held_out_keys)
-            self.visual_sha256 = sha256_file(self.visual_ckpt)
+        if use_visual:
+            chosen_visual = Path(visual_ckpt) if visual_ckpt is not None else self.paths.default_visual_ckpt
+            if not chosen_visual.exists():
+                raise FileNotFoundError(f"Visual checkpoint not found: {chosen_visual}")
+            load_visual_checkpoint(self.reader, chosen_visual, held_out_keys=held_out_keys)
+            self.visual_ckpt = chosen_visual
+            self.visual_sha256 = sha256_file(chosen_visual)
 
         self._adapter_handles: list = []
         self.adapter_ckpt: Path | None = None
         self.adapter_sha256: str | None = None
         if self.profile.use_lora:
-            chosen_adapter = Path(adapter_ckpt) if adapter_ckpt else self.paths.default_lora_ckpt
-            if chosen_adapter and chosen_adapter.exists():
-                _, self._adapter_handles = apply_adapter(
-                    self.reader.model.encoder,
-                    chosen_adapter,
-                    merge=self.profile.merge_lora,
-                    held_out_keys=held_out_keys,
-                )
-                self.adapter_ckpt = chosen_adapter
-                self.adapter_sha256 = sha256_file(chosen_adapter)
+            chosen_adapter = Path(adapter_ckpt) if adapter_ckpt is not None else self.paths.default_lora_ckpt
+            if not chosen_adapter.exists():
+                raise FileNotFoundError(f"Adapter checkpoint not found: {chosen_adapter}")
+            eff_base_sha = (
+                expected_base_sha
+                if expected_base_sha is not None
+                else (self.visual_sha256 if verify_adapter_base else None)
+            )
+            _, self._adapter_handles = apply_adapter(
+                self.reader.model.encoder,
+                chosen_adapter,
+                merge=self.profile.merge_lora,
+                expected_base_sha=eff_base_sha,
+                held_out_keys=held_out_keys,
+            )
+            self.adapter_ckpt = chosen_adapter
+            self.adapter_sha256 = sha256_file(chosen_adapter)
 
         self.reader.model.encoder.to(device=self.enc_device, dtype=self.enc_dtype)
         self.reader.model.decoder.to(device=self.dec_device, dtype=self.dec_dtype)

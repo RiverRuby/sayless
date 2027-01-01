@@ -1,0 +1,32 @@
+{
+ "screen": "FinalOpener",
+ "picture": "screens/01-opener@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffb3cb"},
+  {"box": [0, 0, 641.2, 640], "kind": "icon", "label": "The sayless logo", "fill": "#000000"},
+  {"kind": "text", "text": "T", "box": [38, 533.2, 30.8, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "y", "box": [68.8, 533.2, 27.2, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "p", "box": [96, 533.2, 30.8, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "e", "box": [126.8, 533.2, 29.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "w", "box": [165.9, 533.2, 39.8, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "i", "box": [205.7, 533.2, 11.7, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "t", "box": [217.3, 533.2, 15.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "h", "box": [232.8, 533.2, 30.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "o", "box": [263.2, 533.2, 31, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "u", "box": [294.1, 533.2, 30.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "t", "box": [324.5, 533.2, 15.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "s", "box": [349.7, 533.2, 27.7, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "p", "box": [377.4, 533.2, 30.8, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "e", "box": [408.1, 533.2, 29.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "a", "box": [437.5, 533.2, 29.1, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "k", "box": [466.6, 533.2, 27.9, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "i", "box": [494.5, 533.2, 11.7, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "n", "box": [506.2, 533.2, 30.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "g", "box": [536.6, 533.2, 30.4, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"kind": "text", "text": ".", "box": [567, 533.2, 14.5, 61], "font": "Archivo 500 56px/150.8px tracking -1.68px", "color": "#ffb3cb"},
+  {"box": [689, 56, 223, 50.3], "kind": "icon", "label": "sayless", "fill": "#4a0620"},
+  {"box": [689, 535, 223, 60], "kind": "box", "fill": "#4a0620", "radius": "15px"},
+  {"kind": "text", "text": "Set it up", "box": [761, 553, 79, 24], "font": "system 600 20px/normal", "color": "#ffffff"}
+ ]
+}

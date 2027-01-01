@@ -1,0 +1,31 @@
+{
+ "screen": "FinalTry",
+ "picture": "screens/06-first-try@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"box": [52, 44, 104, 23.4], "kind": "icon", "label": "sayless", "fill": "#4a0620"},
+  {"box": [680, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [706, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [732, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [758, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [784, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [810, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [836, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [862, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [888, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"kind": "text", "text": "Hold right shift and say this without a sound.", "box": [52, 201.3, 424.6, 24], "font": "system 500 20px/28px", "color": "#59303f"},
+  {"kind": "text", "text": "Nobody", "box": [52, 252.3, 224.8, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"kind": "text", "text": "can", "box": [286.7, 252.3, 106.9, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"kind": "text", "text": "hear", "box": [403.4, 252.3, 129.1, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"kind": "text", "text": "me", "box": [542.3, 252.3, 90.4, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"kind": "text", "text": "type", "box": [642.6, 252.3, 126.7, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"kind": "text", "text": "this.", "box": [779.1, 252.3, 124.5, 66], "font": "Archivo 800 60px/64.8px tracking -1.5px", "color": "#ab7288"},
+  {"box": [52, 344.1, 212, 76], "kind": "box", "fill": "#ffe3ec", "radius": "14px", "shadow": "rgb(223, 163, 183) 0px 5px 0px 0px"},
+  {"kind": "text", "text": "right shift", "box": [68, 388.1, 77.5, 20], "font": "system 500 17px/normal", "color": "#17060c"},
+  {"kind": "text", "text": "⇧", "box": [224.8, 383.1, 23.2, 26], "font": "system 500 22px/24px", "color": "#17060c"},
+  {"box": [288, 352.1, 60, 60], "kind": "icon", "label": "Ready", "fill": "#4a0620"},
+  {"box": [52, 552, 83.8, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Skip", "box": [76, 566, 35.8, 20], "font": "system 600 17px/normal", "color": "#ffffff"}
+ ]
+}

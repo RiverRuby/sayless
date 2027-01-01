@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it did</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #4a0620;outline-offset:3px}
+.read:focus-visible{outline:none}
+</style>
+</helmet>
+<div class="read" ref="{{rootRef}}" tabindex="0" onKeyDown="{{enter}}" style="outline: none; width: 960px; height: 640px; box-sizing: border-box; overflow: hidden; background: #ffffff; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: 540px 420px"><div style="box-sizing: border-box; padding: 44px 44px 40px 52px; display: flex; flex-direction: column; justify-content: space-between"><div style="font-family: Archivo, Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 26px; line-height: 32px; color: #4a0620">Train on more data</div><div style="display: flex; flex-direction: column; gap: 20px"><h1 style="margin: 0; font-family: Archivo, Arial, sans-serif; font-size: 42px; line-height: 1.08; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; text-wrap: balance">{{title}}</h1><p style="margin: 0; font-size: 18px; line-height: 27px; color: #59303f; text-wrap: pretty">{{sub}}</p></div><div style="display: flex; align-items: center; gap: 4px"><a class="pri" href="{{mainTo}}" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; background: #4a0620; color: #ffffff">{{main}}<span aria-hidden="true" style="color: #ffb3cb">↩</span></a><a href="{{otherTo}}" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: transparent; color: #4a0620">{{other}}</a></div></div><div style="background: #1f0a13; color: #ffffff; display: flex; align-items: center; justify-content: center"><sc-if value="{{scored}}" hint-placeholder-val="{{ true }}"><div style="width: 340px; display: flex; flex-direction: column; gap: 40px"><div style="font-size: 17px; line-height: 24px; color: #cba8b5">Words wrong, of 278</div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: Archivo, Arial, sans-serif; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">{{old}}</span><span style="font-size: 17px; line-height: 23px">the one you use now</span></div><div style="width: {{oldW}}; height: 18px; background: #7d5063"></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: Archivo, Arial, sans-serif; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">{{new_}}</span><span style="font-size: 17px; line-height: 23px">the new one</span></div><div style="width: {{newW}}; height: 18px; background: #ffb3cb"></div></div><div style="font-size: 17px; line-height: 24px; color: #cba8b5">Perfect sentences: <span style="color: #ffffff; font-weight: 600">{{perfect}}</span> of 40</div></div></sc-if><sc-if value="{{unscored}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: grid; grid-template-columns: repeat(10, 22px); gap: 6px"><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div><div style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #7d5063"></div></div><div style="font-size: 17px; line-height: 24px; color: #cba8b5">No test sentences yet</div></div></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":null,"default":""},"$preview":{"width":960,"height":640}}'>
+const RESULTS = {
+  better: { title: 'It got better', sub: 'Both read the same 40 sentences. Neither had seen them before.', old: 113, new_: 70, perfect: '10 → 16', main: 'Use the new one', other: 'Keep the old one' },
+  close: { title: 'Too close to call', sub: 'The difference is too small to trust. Read some more, then train again.', old: 63, new_: 52, perfect: '19 → 20', main: 'Keep the old one', other: 'Use the new one' },
+  worse: { title: 'This one isn’t better', sub: 'Both read the same 40 sentences. Your recordings are saved for next time.', old: 63, new_: 64, perfect: '19 → 19', main: 'Keep the old one', other: 'Use it anyway' },
+  untested: { title: 'Trained, but not tested', sub: 'Read 20 sentences it hasn’t seen, and sayless can tell you if it’s better.', main: 'Read 20 now', other: 'Keep the old one for now' }
+};
+class Component extends DCLogic {
+  /* return presses the main button, wherever the keyboard is on this screen */
+  constructor(props) { super(props); this.rootRef = (el) => { this.root = el; };  }
+  enter(e) { if (e.key !== 'Enter' || e.target !== this.root) return; const b = this.root.querySelector('.pri'); if (b) { e.preventDefault(); b.click(); } }
+  renderVals() {
+    const r = RESULTS[this.props.start] || RESULTS.better, most = Math.max(r.old || 1, r.new_ || 1), scored = r.old !== undefined;
+    return { ...r, rootRef: this.rootRef, enter: (e) => this.enter(e), scored, unscored: !scored, oldW: `${Math.round(340 * r.old / most)}px`, newW: `${Math.round(340 * r.new_ / most)}px`, mainTo: scored ? 'FinalDone.dc.html' : 'FinalTrain.dc.html', otherTo: 'FinalDone.dc.html' };
+  }
+}
+</script>
+</body>
+</html>

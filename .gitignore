@@ -2,6 +2,7 @@
 Silent-Dictation/
 CLOUDY-TRANSFER-README.md
 reserved_hashes.json
+sayless-handoff*/
 
 # Local runtime, trial artifacts, datasets, and training runs
 Trial-Working/
@@ -29,6 +30,8 @@ takes/
 __pycache__/
 *.pyc
 build/
+app/.build/
+app/.swiftpm/
 *.app/
 *.egg-info/
 .pytest_cache/

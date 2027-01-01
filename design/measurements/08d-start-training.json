@@ -1,0 +1,22 @@
+{
+ "screen": "FinalTrainEnd",
+ "picture": "screens/08d-start-training@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"kind": "text", "text": "Train on more data", "box": [52, 46, 225.3, 28], "font": "Archivo 800 26px/32px tracking -0.78px", "color": "#4a0620"},
+  {"kind": "text", "text": "50 of 50", "box": [430.4, 53, 65.6, 20], "font": "system 400 16px/22px", "color": "#59303f"},
+  {"box": [52, 90, 444, 8], "kind": "box", "fill": "#ffe3ec", "radius": "4px"},
+  {"box": [52, 90, 444, 8], "kind": "box", "fill": "#4a0620"},
+  {"kind": "text", "text": "That was the last one", "box": [52, 204.5, 181.7, 21], "font": "system 400 18px/26px", "color": "#59303f"},
+  {"kind": "text", "text": "Ready to train on all 50.", "box": [52, 254.5, 286.3, 97.3], "font": "Archivo 800 44px/49.28px tracking -1.1px", "color": "#4a0620"},
+  {"box": [52, 379.5, 250, 68], "kind": "box", "fill": "#4a0620", "radius": "13px", "shadow": "rgb(36, 2, 16) 0px 5px 0px 0px"},
+  {"kind": "text", "text": "Start training", "box": [68, 415.5, 106.9, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"kind": "text", "text": "↩", "box": [261.8, 411.5, 24.2, 25], "font": "system 600 21px/23px", "color": "#ffb3cb"},
+  {"kind": "text", "text": "Redo last", "box": [52, 566, 75.7, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"kind": "text", "text": "Finish later", "box": [159.7, 566, 90.2, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"box": [540, 0, 420, 640], "kind": "box", "fill": "#1f0a13"},
+  {"box": [571.4, 111.3, 357.2, 413.6], "kind": "icon", "label": "Camera view, with your face in frame", "fill": "#000000"}
+ ]
+}

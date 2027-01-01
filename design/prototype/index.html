@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sayless prototype</title>
+<style>
+@font-face{font-family:Archivo;src:url(lib/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Inter;src:url(lib/inter.woff2) format('woff2');font-weight:100 900}
+html,body{margin:0;min-height:100%}
+#page{display:grid;grid-template-columns:230px auto;justify-content:start;background:#ececec;min-height:100vh}
+nav{box-sizing:border-box;padding:20px;height:100vh;position:sticky;top:0;overflow-y:auto;background:#fff;font:14px/20px -apple-system,Inter,sans-serif}
+nav h2{margin:18px 0 6px;font-size:13px;line-height:18px;color:#6d4a57}
+nav h2:first-child{margin-top:0}
+nav a,nav a:hover{display:block;padding:5px 8px;border-radius:6px;color:#17060c;text-decoration:none}
+nav a[aria-current="page"]{background:#4a0620;color:#fff}
+#wrap{padding:32px}
+#stage{overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.bare nav{display:none}.bare #page{display:block;background:none}.bare #wrap{padding:0}.bare #stage{box-shadow:none}
+</style>
+<style id="screen-css"></style>
+</head>
+<body>
+<div id="page"><nav aria-label="Screens"></nav><div id="wrap"><div id="stage"></div></div></div>
+<script src="lib/react.production.min.js"></script>
+<script src="lib/react-dom.production.min.js"></script>
+<script src="screens.js"></script>
+<script src="lib/player.js"></script>
+</body>
+</html>

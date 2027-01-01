@@ -208,13 +208,6 @@ def _cmd_preview(args) -> int:
     return 0
 
 
-def _cmd_app(args) -> int:
-    from .app import main as app_main
-
-    argv = ["--self-check"] if args.self_check else []
-    return app_main(argv)
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sayless", description="Local silent speech toolkit for Apple Silicon.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -267,10 +260,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_prev.add_argument("--start", type=float, default=0.0)
     p_prev.add_argument("--end", type=float, default=2.73)
     p_prev.set_defaults(func=_cmd_preview)
-
-    p_app = sub.add_parser("app", help="Launch the macOS menu-bar + floating HUD app.")
-    p_app.add_argument("--self-check", action="store_true")
-    p_app.set_defaults(func=_cmd_app)
 
     return parser
 

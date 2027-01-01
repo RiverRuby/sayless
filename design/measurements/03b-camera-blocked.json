@@ -1,0 +1,25 @@
+{
+ "screen": "FinalBlocked",
+ "picture": "screens/03b-camera-blocked@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"box": [52, 44, 104, 23.4], "kind": "icon", "label": "sayless", "fill": "#4a0620"},
+  {"box": [228, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [254, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [280, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [306, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [332, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [358, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [384, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [410, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [436, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"kind": "text", "text": "The camera is still off", "box": [52, 212.8, 260.1, 91.4], "font": "Archivo 800 42px/45.36px tracking -0.84px width 108%", "color": "#17060c"},
+  {"kind": "text", "text": "macOS only asks once. Turn sayless on under Privacy & Security, then Camera, and this screen moves on by itself.", "box": [52, 327.6, 392.3, 75], "font": "system 400 18px/27px", "color": "#59303f"},
+  {"box": [52, 552, 163.8, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Open Settings", "box": [76, 566, 115.8, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"kind": "text", "text": "Not now", "box": [243.8, 566, 68.3, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"box": [500, 0, 460, 640], "kind": "box", "fill": "#1f0a13"},
+  {"box": [625, 215.2, 210, 209.6], "kind": "icon", "label": "The whole logo is hot pink", "fill": "#ff2e6e"}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "screen": "FinalWorse",
+ "picture": "screens/44-not-better@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"kind": "text", "text": "Train on more data", "box": [52, 46, 225.3, 28], "font": "Archivo 800 26px/32px tracking -0.78px", "color": "#4a0620"},
+  {"kind": "text", "text": "This one isn’t better", "box": [52, 253.3, 427.6, 46], "font": "Archivo 800 42px/45.36px tracking -0.84px width 108%", "color": "#17060c"},
+  {"kind": "text", "text": "Both read the same 40 sentences. Your recordings are saved for next time.", "box": [52, 322.7, 431.8, 48], "font": "system 400 18px/27px", "color": "#59303f"},
+  {"box": [52, 552, 211.2, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Keep the old one", "box": [74, 566, 137.6, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"kind": "text", "text": "↩", "box": [221.6, 566, 19.6, 20], "font": "system 600 17px/normal", "color": "#ffb3cb"},
+  {"kind": "text", "text": "Use it anyway", "box": [283.2, 566, 114.5, 20], "font": "system 600 17px/normal", "color": "#4a0620"},
+  {"box": [540, 0, 420, 640], "kind": "box", "fill": "#1f0a13"},
+  {"kind": "text", "text": "Words wrong, of 278", "box": [580, 150, 168.3, 20], "font": "system 400 17px/24px", "color": "#cba8b5"},
+  {"kind": "text", "text": "63", "box": [580, 209, 70.2, 66], "font": "Archivo 800 60px/60px tracking -2.4px", "color": "#ffffff"},
+  {"kind": "text", "text": "the one you use now", "box": [662.2, 247, 167, 20], "font": "system 400 17px/23px", "color": "#ffffff"},
+  {"box": [580, 282, 335, 18], "kind": "box", "fill": "#7d5063"},
+  {"kind": "text", "text": "64", "box": [580, 337, 70.3, 66], "font": "Archivo 800 60px/60px tracking -2.4px", "color": "#ffffff"},
+  {"kind": "text", "text": "the new one", "box": [662.3, 375, 98.8, 20], "font": "system 400 17px/23px", "color": "#ffffff"},
+  {"box": [580, 410, 340, 18], "kind": "box", "fill": "#ffb3cb"},
+  {"kind": "text", "text": "Perfect sentences:", "box": [580, 470, 155.7, 20], "font": "system 400 17px/24px", "color": "#cba8b5"},
+  {"kind": "text", "text": "of 40", "box": [796.6, 470, 47.8, 20], "font": "system 400 17px/24px", "color": "#cba8b5"},
+  {"kind": "text", "text": "19 → 19", "box": [735.7, 470, 60.9, 20], "font": "system 600 17px/24px", "color": "#ffffff"}
+ ]
+}

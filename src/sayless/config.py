@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -88,6 +89,22 @@ class SaylessPaths:
         return self.corrections_dir / "manifest.jsonl"
 
     @property
+    def reader_dir(self) -> Path:
+        return self.data_dir / "reader"
+
+    @property
+    def reader_clips_dir(self) -> Path:
+        return self.reader_dir / "clips"
+
+    @property
+    def reader_manifest(self) -> Path:
+        return self.reader_dir / "manifest.jsonl"
+
+    @property
+    def reader_state_path(self) -> Path:
+        return self.reader_dir / "state.json"
+
+    @property
     def benchmarks_dir(self) -> Path:
         return self.home / "benchmarks"
 
@@ -116,7 +133,15 @@ class SaylessPaths:
         return self.kit_sd / "models" / "mediapipe" / "face_landmarker.task"
 
     def ensure_dirs(self) -> None:
-        for d in (self.runs_dir, self.data_dir, self.corrections_dir, self.benchmarks_dir, self.logs_dir):
+        for d in (
+            self.runs_dir,
+            self.data_dir,
+            self.corrections_dir,
+            self.reader_dir,
+            self.reader_clips_dir,
+            self.benchmarks_dir,
+            self.logs_dir,
+        ):
             d.mkdir(parents=True, exist_ok=True)
 
 
@@ -153,6 +178,23 @@ def load_reserved_hashes(paths: SaylessPaths | None = None) -> frozenset[str]:
     return frozenset()
 
 
+def load_all_reserved_hashes(paths: SaylessPaths | None = None) -> frozenset[str]:
+    """Return the union of all reserved hash files (`reserved_hashes.json` and Reading-Recorder `reserved.json`)."""
+    p = paths or get_paths()
+    candidates = (
+        p.reserved_hashes_path,
+        p.trial_dir / "Reading-Recorder" / "reserved.json",
+    )
+    combined: set[str] = set()
+    for target in candidates:
+        if target.exists():
+            data = json.loads(target.read_text(encoding="utf-8"))
+            if not isinstance(data, list) or not all(isinstance(x, str) and len(x) == 64 for x in data):
+                raise ValueError(f"Invalid reserved hashes format in {target}")
+            combined.update(data)
+    return frozenset(combined)
+
+
 @dataclass
 class SaylessConfig:
     profile: str = DEFAULT_PROFILE
@@ -161,6 +203,11 @@ class SaylessConfig:
     save_corrections: bool = False
     active_visual: str | None = None
     active_adapter: str | None = None
+    previous_visual: str | None = None
+    previous_adapter: str | None = None
+    switched_on: str | None = None
+    last_seen_run: str | None = None
+    can_go_back: bool = False
     postroll_sec: float = DEFAULT_POSTROLL_SEC
     preroll_sec: float = 0.30
     camera_index: int = 0
@@ -205,11 +252,34 @@ def load_config(paths: SaylessPaths | None = None) -> SaylessConfig:
     return cfg
 
 
+def resolve_checkpoint_path(spec: str | Path | None, paths: SaylessPaths) -> Path | None:
+    """Resolve an absolute or relative checkpoint spec against SaylessPaths (home, trial_dir)."""
+    if spec is None:
+        return None
+    text = str(spec).strip()
+    if not text or text.lower() == "none":
+        return None
+    raw = Path(text).expanduser()
+    if raw.is_absolute():
+        return raw
+    for base in (paths.home, paths.trial_dir):
+        cand = base / raw
+        if cand.exists():
+            return cand.resolve()
+    return (paths.home / raw).resolve()
+
+
 def save_config(cfg: SaylessConfig, paths: SaylessPaths | None = None) -> Path:
     cfg.validate()
     p = paths or get_paths()
     p.home.mkdir(parents=True, exist_ok=True)
-    tmp = p.config_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(asdict(cfg), indent=2) + "\n", encoding="utf-8")
-    tmp.replace(p.config_path)
+    fd, tmp_name = tempfile.mkstemp(prefix=".config-", suffix=".tmp", dir=str(p.config_path.parent))
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(asdict(cfg), indent=2) + "\n")
+        tmp.replace(p.config_path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
     return p.config_path

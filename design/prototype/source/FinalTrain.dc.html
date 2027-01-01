@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Train on more data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #4a0620;outline-offset:3px}
+</style>
+</helmet>
+<div class="read" ref="{{rootRef}}" tabindex="0" onKeyDown="{{kd}}" onKeyUp="{{ku}}" style="outline: none; width: 960px; height: 640px; box-sizing: border-box; position: relative; overflow: hidden; background: #ffffff; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif"><div style="height: 640px; display: grid; grid-template-columns: 540px 420px"><div style="box-sizing: border-box; padding: 44px 44px 40px 52px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: baseline; justify-content: space-between"><h1 style="margin: 0; font-family: Archivo, Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-size: 26px; line-height: 32px; color: #4a0620">Train on more data</h1><div style="font-size: 16px; line-height: 22px; color: #59303f; font-variant-numeric: tabular-nums">{{count}}</div></div><div role="img" aria-label="{{barLabel}}" style="height: 8px; border-radius: 4px; background: #ffe3ec; overflow: hidden"><div style="width: {{barW}}; height: 8px; background: #4a0620"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 26px"><div style="font-size: 18px; line-height: 26px; color: #59303f">{{prompt}}</div><div style="min-height: 99px; font-family: Archivo, Arial, sans-serif; font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; color: #4a0620; text-wrap: balance">{{line}}</div>
+<div style="display: flex">
+<sc-if value="{{showKey}}" hint-placeholder-val="{{ true }}"><button class="key" aria-label="Right shift" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="width: 200px; height: 68px; box-sizing: border-box; border: 0; border-radius: 13px; padding: 0 16px 12px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 17px; background: {{kBg}}; color: {{kFg}}; box-shadow: {{kSh}}; transform: {{kMv}}; font-weight: 500; touch-action: none; user-select: none"><span>right shift</span><span style="font-size: 21px; line-height: 23px">⇧</span></button></sc-if>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}"><button class="key" onClick="{{next}}" style="width: 200px; height: 68px; box-sizing: border-box; border: 0; border-radius: 13px; padding: 0 16px 12px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 17px; background: #4a0620; color: #ffffff; box-shadow: 0 5px 0 #240210; font-weight: 600; text-decoration: none"><span>Next</span><span aria-hidden="true" style="font-size: 21px; line-height: 23px; color: #ffb3cb">↩</span></button></sc-if>
+<sc-if value="{{showEnd}}" hint-placeholder-val="{{ false }}"><a class="key" ref="{{startRef}}" href="FinalTest.dc.html" style="width: 250px; height: 68px; box-sizing: border-box; border: 0; border-radius: 13px; padding: 0 16px 12px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 17px; background: #4a0620; color: #ffffff; box-shadow: 0 5px 0 #240210; font-weight: 600; text-decoration: none"><span>Start training</span><span aria-hidden="true" style="font-size: 21px; line-height: 23px; color: #ffb3cb">↩</span></a></sc-if>
+</div></div>
+<div style="display: flex; align-items: center; gap: 32px"><button onClick="{{other}}" style="height: 48px; border: 0; border-radius: 12px; background: transparent; color: #4a0620; font-size: 17px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; padding: 0">{{otherText}}</button><a href="FinalDone.dc.html" style="height: 48px; border: 0; border-radius: 12px; background: transparent; color: #4a0620; font-size: 17px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none">Finish later</a></div></div>
+<div style="background: #1f0a13; display: flex; align-items: center; justify-content: center"><div style="transform: scale(.94)"><svg role="img" aria-label="Camera view, with your face in frame" width="380" height="440" viewBox="0 0 380 440"><rect width="380" height="440" rx="22" fill="#2f1420"></rect><path d="M30 440C34 356 104 334 190 334S346 356 350 440Z" fill="#5d3344"></path><rect x="152" y="280" width="76" height="80" rx="30" fill="#6f4153"></rect><ellipse cx="190" cy="186" rx="98" ry="124" fill="#865266"></ellipse><path d="M72 74V46H100M308 74V46H280M72 298V326H100M308 298V326H280" fill="none" stroke="#ffb3cb" stroke-width="5" stroke-linecap="round"></path><g transform="translate(164 229) scale(0.0965)" fill="#ffb3cb"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z"></path><path d="M0 412H540V539H0Z"></path></g></svg></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":null,"default":""},"$preview":{"width":960,"height":640}}'>
+const LINES = ['The last train leaves a little after nine.', 'Could you send me the file again?', 'We ran out of coffee this morning.'], TOTAL = 50, FIRST = TOTAL - LINES.length + 1;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const s = props.start || '';
+    this.state = { i: s === 'end' ? LINES.length - 1 : 0, held: false, read: !!s, end: s === 'end', short: false };
+    this.rootRef = (el) => { this.root = el; }; this.startRef = (el) => { this.startEl = el; };
+  }
+  /* the key you just used goes away, so keep the keyboard on this screen */
+  focus() { setTimeout(() => { if (this.root) this.root.focus({ preventScroll: true }); }, 0); }
+  press() { const s = this.state; if (s.held || s.read || s.end) return; this.t0 = performance.now(); this.setState({ held: true, short: false }); }
+  release() { if (!this.state.held) return; const ok = performance.now() - this.t0 > 500; this.setState({ held: false, read: ok, short: !ok }); if (ok) this.focus(); }
+  next() { const s = this.state; if (!s.read || s.end) return; if (s.i >= LINES.length - 1) this.setState({ end: true }); else this.setState({ i: s.i + 1, read: false }); this.focus(); }
+  other() { const s = this.state; if (s.end) this.setState({ end: false, read: false }); else if (s.read) this.setState({ read: false }); else if (s.i < LINES.length - 1) this.setState({ i: s.i + 1 }); else this.setState({ end: true }); this.focus(); }
+  renderVals() {
+    const s = this.state, at = FIRST + s.i, done = at - 1 + (s.read ? 1 : 0), on = s.held, last = at === TOTAL;
+    return {
+      rootRef: this.rootRef, startRef: this.startRef, count: `${s.end ? TOTAL : at} of ${TOTAL}`, barW: `${(s.end ? TOTAL : done) / TOTAL * 100}%`, barLabel: `${s.end ? TOTAL : done} of ${TOTAL} sentences read`,
+      prompt: s.end ? 'That was the last one' : s.read ? 'Got it' : on ? 'Reading you. Let go when you’re done' : s.short ? 'Hold it for the whole sentence' : 'Hold and say this silently',
+      line: s.end ? 'Ready to train on all 50.' : LINES[s.i],
+      showKey: !s.read && !s.end, showNext: s.read && !s.end, showEnd: s.end, otherText: s.end ? 'Redo last' : s.read ? 'Redo' : 'Skip', other: () => this.other(), next: () => this.next(),
+      kBg: on ? '#4a0620' : '#ffe3ec', kFg: on ? '#ffb3cb' : '#17060c', kSh: on ? '0 1px 0 #2b0312' : '0 5px 0 #dfa3b7', kMv: on ? 'translateY(4px)' : 'none',
+      down: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.press(); }, up: () => this.release(),
+      kd: (e) => {
+        const el = e.target, own = el !== this.root && !el.classList.contains('key');
+        if (own) return;
+        if (e.key === 'Enter' && !e.repeat) { if (s.end) { if (el === this.root && this.startEl) { e.preventDefault(); this.startEl.click(); } } else if (s.read) { e.preventDefault(); this.next(); } }
+        else if ((e.key === 'Shift' || (e.key === ' ' && !s.read && !s.end)) && !e.repeat) { e.preventDefault(); this.press(); }
+      },
+      ku: (e) => { if (e.key === 'Shift' || e.key === ' ') this.release(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

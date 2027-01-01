@@ -1,0 +1,24 @@
+{
+ "screen": "FinalCamera",
+ "picture": "screens/03-camera@2x.png",
+ "size": [960, 640],
+ "items": [
+  {"box": [0, 0, 960, 640], "kind": "box", "fill": "#ffffff"},
+  {"box": [52, 44, 104, 23.4], "kind": "icon", "label": "sayless", "fill": "#4a0620"},
+  {"box": [228, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [254, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [280, 52.7, 20, 6], "kind": "box", "fill": "#4a0620"},
+  {"box": [306, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [332, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [358, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [384, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [410, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"box": [436, 52.7, 20, 6], "kind": "box", "fill": "#ecd3dc"},
+  {"kind": "text", "text": "It needs to see your face", "box": [52, 212.8, 290.4, 91.4], "font": "Archivo 800 42px/45.36px tracking -0.84px width 108%", "color": "#17060c"},
+  {"kind": "text", "text": "sayless reads your lips through the camera while you hold the key. The video never leaves this Mac.", "box": [52, 327.6, 396.3, 75], "font": "system 400 18px/27px", "color": "#59303f"},
+  {"box": [52, 552, 159.5, 48], "kind": "box", "fill": "#4a0620", "radius": "12px"},
+  {"kind": "text", "text": "Allow camera", "box": [76, 566, 111.5, 20], "font": "system 600 17px/normal", "color": "#ffffff"},
+  {"box": [500, 0, 460, 640], "kind": "box", "fill": "#1f0a13"},
+  {"box": [625, 215, 210, 210], "kind": "icon", "label": "The top of the logo is lit", "fill": "#000000"}
+ ]
+}

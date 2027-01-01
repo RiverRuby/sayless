@@ -113,9 +113,10 @@ def apply_adapter(
     Returns `(method, removable_hook_handles)`.
     """
     method, raw_weights, meta = _extract_adapter_payload(Path(adapter_path))
-    if expected_base_sha is not None and meta.get("base") not in (None, expected_base_sha):
+    adapter_base = meta.get("parent_sha256") or meta.get("base")
+    if expected_base_sha is not None and adapter_base not in (None, expected_base_sha):
         raise ValueError(
-            f"Adapter base mismatch: expected {expected_base_sha[:12]}, got {str(meta.get('base'))[:12]}"
+            f"Adapter base mismatch: expected {expected_base_sha[:12]}, got {str(adapter_base)[:12]}"
         )
     if held_out_keys:
         train_keys = set(meta.get("keys") or meta.get("training_keys") or ())
@@ -164,7 +165,7 @@ def load_visual_checkpoint(reader, ckpt_path: Path, *, held_out_keys: Iterable[s
     """Load a visual-95 / light / full checkpoint dict onto a FlareReader."""
     state = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     if held_out_keys:
-        train_keys = set(state.get("training_keys") or ())
+        train_keys = set(state.get("training_keys") or state.get("keys") or ())
         overlap = train_keys.intersection(held_out_keys)
         if overlap:
             raise ValueError(f"Checkpoint {ckpt_path.name} overlaps held-out evaluation keys ({len(overlap)})")

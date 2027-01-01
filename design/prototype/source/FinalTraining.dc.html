@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #4a0620;outline-offset:3px}
+.read:focus-visible{outline:none}
+</style>
+</helmet>
+<div class="read" ref="{{rootRef}}" tabindex="0" onKeyDown="{{enter}}" style="outline: none; width: 960px; height: 640px; box-sizing: border-box; overflow: hidden; background: #ffffff; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: 540px 420px"><div style="box-sizing: border-box; padding: 44px 44px 40px 52px; display: flex; flex-direction: column; justify-content: space-between"><div style="font-family: Archivo, Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 26px; line-height: 32px; color: #4a0620">Train on more data</div><div style="display: flex; flex-direction: column; gap: 20px"><h1 style="margin: 0; font-family: Archivo, Arial, sans-serif; font-size: 42px; line-height: 1.08; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; text-wrap: balance">{{title}}</h1><p style="margin: 0; font-size: 18px; line-height: 27px; color: #59303f; text-wrap: pretty">{{sub}}</p><div style="padding-top: 4px"><sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><div style="padding: 14px 0; border-top: 1px solid #ecd3dc; display: flex; align-items: center; gap: 14px"><sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="12" fill="#4a0620"></circle><path d="M7 12.5L10.5 16L17 8.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{s.now}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#4a0620" stroke-width="3"></circle><circle cx="12" cy="12" r="4.5" fill="#4a0620"></circle></svg></sc-if><sc-if value="{{s.later}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="11" fill="none" stroke="#dcb9c5" stroke-width="2"></circle></svg></sc-if><div style="flex: 1; font-size: 17px; line-height: 24px; font-weight: {{s.weight}}; color: {{s.color}}">{{s.text}}</div><div style="font-size: 15px; line-height: 22px; color: #59303f; font-variant-numeric: tabular-nums">{{s.side}}</div></div></sc-for></div></div><div style="display: flex; align-items: center; gap: 4px"><sc-if value="{{running}}" hint-placeholder-val="{{ true }}"><a class="pri" href="FinalDone.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; background: #4a0620; color: #ffffff">Carry on while it trains</a><a href="FinalStopped.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: transparent; color: #4a0620">Stop</a></sc-if><sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><a class="pri" href="FinalBetter.dc.html" style="height: 48px; box-sizing: border-box; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; background: #4a0620; color: #ffffff">See how it did<span aria-hidden="true" style="color: #ffb3cb">↩</span></a></sc-if></div></div><div style="background: #1f0a13; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="{{label}}" width="210" height="210" viewBox="0 0 540 539" fill="#ffb3cb"><path d="M540 0V122L272.2 182L540 242V364L0 243V121Z" opacity="{{top}}"></path><path d="M0 412H540V539H0Z" opacity="0.22"></path><path d="{{line}}"></path></svg></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":640}}'>
+const LENGTH = 14000;
+class Component extends DCLogic {
+  /* return presses the main button, wherever the keyboard is on this screen */
+  constructor(props) { super(props); this.rootRef = (el) => { this.root = el; }; this.state = { t: 6300 }; }
+  enter(e) { if (e.key !== 'Enter' || e.target !== this.root) return; const b = this.root.querySelector('.pri'); if (b) { e.preventDefault(); b.click(); } }
+  componentDidMount() { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; this.tm = setInterval(() => this.setState((s) => { const t = Math.min(LENGTH, s.t + 100); if (t >= LENGTH) clearInterval(this.tm); return { t }; }), 100); }
+  componentWillUnmount() { clearInterval(this.tm); }
+  renderVals() {
+    const p = this.state.t / LENGTH, at = p < 0.06 ? 0 : p < 0.82 ? 1 : p < 1 ? 2 : 3, round = Math.min(3, 1 + Math.floor((p - 0.06) / 0.2534)), left = Math.max(1, Math.ceil((1 - p) * 9));
+    const step = (i, text, side) => ({ text, side: at === i ? side : '', done: at > i, now: at === i, later: at < i, weight: at === i ? 600 : 400, color: at < i ? '#6d4a57' : '#17060c' });
+    return {
+      rootRef: this.rootRef, enter: (e) => this.enter(e), running: at < 3, finished: at === 3,
+      title: at === 3 ? 'Training finished' : 'Training on this Mac', sub: at === 3 ? 'Nothing has changed yet. You choose which one to use.' : 'You can close this and keep using sayless. The menu bar tells you when it’s done.',
+      steps: [step(0, at > 0 ? 'Checked 145 recordings' : 'Checking 145 recordings', ''), step(1, at === 1 ? `Training, round ${round} of 3` : at > 1 ? 'Trained for 3 rounds' : 'Training, 3 rounds', `about ${left} min left`), step(2, at > 2 ? 'Tested on 40 new sentences' : 'Testing on 40 sentences it hasn’t seen', 'almost done')],
+      top: at === 3 ? 1 : 0.3, line: `M0 412H${Math.round(540 * p)}V539H0Z`, label: at === 3 ? 'Training finished' : `Training, ${Math.round(p * 100)} percent done`
+    };
+  }
+}
+</script>
+</body>
+</html>

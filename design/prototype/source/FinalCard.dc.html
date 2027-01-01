@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card 3, every step</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4a0620}a:hover{color:#7a1238}
+button,input{font:inherit}
+button{cursor:pointer}
+.side{padding-bottom:16px;font-size:22px;line-height:28px;font-weight:600;color:#4a0620}
+.steps{display:grid;grid-template-columns:repeat(5,288px);justify-content:space-between;align-items:start}
+.step{padding-bottom:12px;font-size:16px;line-height:22px;font-weight:600;color:#4a0620}
+.right .step{text-align:right}
+.tile,.card{box-sizing:border-box;border-radius:20px;background:#1f0a13;color:#ffffff;box-shadow:0 18px 44px rgba(74,6,32,.38),inset 0 0 0 1px rgba(255,255,255,.1)}
+.tile{width:62px;height:56px;display:flex;align-items:center;justify-content:center}
+.right .tile{margin-left:auto}
+.card{width:288px}
+.top{height:56px;padding:0 12px 0 22px;display:flex;align-items:center;justify-content:space-between}
+.right .top{flex-direction:row-reverse;padding:0 22px 0 12px}
+.time{padding:0 10px;font-size:14px;line-height:20px;color:#b5909e}
+.words{padding:2px 22px 20px;font-family:Archivo,Arial,sans-serif;font-size:19px;line-height:26px;font-weight:500;text-wrap:pretty;display:flex;flex-direction:column;gap:10px}
+.guess{color:#b5909e}
+.menu{padding:8px 22px 10px;border-top:1px solid #3b1d29}
+.act{width:100%;height:32px;border:0;margin:0;padding:0;background:transparent;color:#ffffff;display:flex;align-items:center;justify-content:space-between;font-size:15px;line-height:22px;font-weight:500;white-space:nowrap}
+.key{color:#ffb3cb;font-weight:600}
+.twice{color:#cba8b5;font-weight:500}
+.field{height:44px;box-sizing:border-box;margin:4px -10px 6px;padding:0 10px;border:2px solid #ffb3cb;border-radius:12px;background:#3b1d29;display:flex;align-items:center;gap:8px}
+.field input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:0;outline:0;padding:0;background:transparent;color:#ffffff;caret-color:#ffb3cb;font-size:16px;font-weight:500}
+.new{background:#ffb3cb;color:#3a0418;border-radius:5px;padding:1px 5px}
+.icon{flex:none;width:40px;height:40px;border:0;border-radius:12px;padding:0;background:transparent;color:#ffd9e5;display:flex;align-items:center;justify-content:center}
+.icon:hover{background:#3b1d29}
+.lips{animation:lips 2.3s linear infinite}
+@keyframes lips{0%,100%{opacity:1}12%{opacity:.68}24%{opacity:.95}38%{opacity:.6}52%{opacity:1}66%{opacity:.65}80%{opacity:.9}90%{opacity:.66}}
+@media (prefers-reduced-motion: reduce){.lips{animation:none}}
+</style>
+</helmet>
+<div style="width: 1680px; height: 920px; box-sizing: border-box; padding: 40px 48px; overflow: hidden; background: #ffb3cb; color: #17060c; font-family: -apple-system, 'SF Pro Text', Inter, 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<div><div class="side">On the left</div><div class="steps">
+<div><div class="step">It opens</div><div class="tile"><svg role="img" aria-label="Reading you" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path class="lips" d="M540 0V122L272.2 182L540 242V364L0 243V121Z" fill="#ffb3cb"></path><path d="M0 412H540V539H0Z" fill="#ffb3cb" opacity="0.3"></path></svg></div></div>
+<div><div class="step">You’re talking</div><div class="card"><div class="top"><svg role="img" aria-label="Reading you" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path class="lips" d="M540 0V122L272.2 182L540 242V364L0 243V121Z" fill="#ffb3cb"></path><path d="M0 412H540V539H0Z" fill="#ffb3cb" opacity="0.3"></path></svg><div class="time">0:05</div></div><div class="words"><div>Can we move the sync to Thursday?</div><div class="guess">i want to finish the evil</div></div></div></div>
+<div><div class="step">You let go</div><div class="card"><div class="top"><svg role="img" aria-label="Draft ready" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to Thursday?</div><div>I want to finish the eval first.</div></div><div class="menu"><button class="act">Insert<span class="key">↩</span></button><button class="act">Edit<span class="key">R ⇧ <span class="twice">×2</span></span></button></div></div></div>
+<div><div class="step">Edit, type the change</div><div class="card"><div class="top"><svg role="img" aria-label="Editing the draft" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to Thursday?</div><div>I want to finish the eval first.</div></div><div class="menu"><div class="field"><input type="text" aria-label="What to change" value="make it Friday"><span class="key">↩</span></div><button class="act">Back<span class="key">esc</span></button></div></div></div>
+<div><div class="step">Enter makes the change</div><div class="card"><div class="top"><svg role="img" aria-label="Draft ready" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to <span class="new">Friday?</span></div><div>I want to finish the eval first.</div></div><div class="menu"><button class="act">Insert<span class="key">↩</span></button><button class="act">Edit<span class="key">R ⇧ <span class="twice">×2</span></span></button></div></div></div>
+</div></div>
+<div class="right"><div class="side">On the right</div><div class="steps">
+<div><div class="step">It opens</div><div class="tile"><svg role="img" aria-label="Reading you" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path class="lips" d="M540 0V122L272.2 182L540 242V364L0 243V121Z" fill="#ffb3cb"></path><path d="M0 412H540V539H0Z" fill="#ffb3cb" opacity="0.3"></path></svg></div></div>
+<div><div class="step">You’re talking</div><div class="card"><div class="top"><svg role="img" aria-label="Reading you" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path class="lips" d="M540 0V122L272.2 182L540 242V364L0 243V121Z" fill="#ffb3cb"></path><path d="M0 412H540V539H0Z" fill="#ffb3cb" opacity="0.3"></path></svg><div class="time">0:05</div></div><div class="words"><div>Can we move the sync to Thursday?</div><div class="guess">i want to finish the evil</div></div></div></div>
+<div><div class="step">You let go</div><div class="card"><div class="top"><svg role="img" aria-label="Draft ready" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to Thursday?</div><div>I want to finish the eval first.</div></div><div class="menu"><button class="act">Insert<span class="key">↩</span></button><button class="act">Edit<span class="key">R ⇧ <span class="twice">×2</span></span></button></div></div></div>
+<div><div class="step">Edit, type the change</div><div class="card"><div class="top"><svg role="img" aria-label="Editing the draft" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to Thursday?</div><div>I want to finish the eval first.</div></div><div class="menu"><div class="field"><input type="text" aria-label="What to change" value="make it Friday"><span class="key">↩</span></div><button class="act">Back<span class="key">esc</span></button></div></div></div>
+<div><div class="step">Enter makes the change</div><div class="card"><div class="top"><svg role="img" aria-label="Draft ready" width="18" height="18" viewBox="0 0 540 539" style="flex: none"><path d="M540 0V122L272.2 182L540 242V364L0 243V121ZM0 412H540V539H0Z" fill="#ffb3cb"></path></svg><button class="icon" aria-label="Copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6H14V15H6ZM4 12H3V3H11V4"></path></svg></button></div><div class="words"><div>Can we move the sync to <span class="new">Friday?</span></div><div>I want to finish the eval first.</div></div><div class="menu"><button class="act">Insert<span class="key">↩</span></button><button class="act">Edit<span class="key">R ⇧ <span class="twice">×2</span></span></button></div></div></div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":920}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
