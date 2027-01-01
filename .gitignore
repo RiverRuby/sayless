@@ -3,6 +3,8 @@ Silent-Dictation/
 CLOUDY-TRANSFER-README.md
 reserved_hashes.json
 sayless-handoff*/
+.agents/
+.claude/
 
 # Local runtime, trial artifacts, datasets, and training runs
 Trial-Working/
